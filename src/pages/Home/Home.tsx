@@ -16,9 +16,9 @@ const Home: React.FC = () => {
       {/* Hero Section */}
       <section className="relative py-20">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-teal-50 dark:from-blue-900/20 dark:to-teal-900/20 rounded-3xl -z-10"></div>
-        <div className="max-w-3xl mx-auto text-center px-4">
+        <div className="max-w-3xl mx-auto text-center px-5">
           <motion.h1
-            className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-teal-500 dark:from-blue-400 dark:to-teal-300"
+            className="text-4xl md:text-5xl lg:text-6xl mb-10 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-teal-500 dark:from-blue-400 dark:to-teal-300 pb-2"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
@@ -41,7 +41,7 @@ const Home: React.FC = () => {
             transition={{ delay: 0.6, duration: 0.5 }}
           >
             <Link
-              to="/projects"
+              to="/personal-site/projects"
               className="px-6 py-3 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium rounded-lg transition-colors duration-300 flex items-center gap-2"
             >
               View Projects <ArrowRight size={18} />
