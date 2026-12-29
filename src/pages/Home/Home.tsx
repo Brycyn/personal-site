@@ -23,7 +23,7 @@ const Home: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
           >
-            Full-Stack Developer
+            Full-Stack Software Engineer
           </motion.h1>
           <motion.p
             className="text-xl text-gray-700 dark:text-gray-300 mb-8 leading-relaxed"
@@ -66,7 +66,7 @@ const Home: React.FC = () => {
               icon: <Server className="w-12 h-12 text-indigo-500" />,
               title: "Backend Development",
               description:
-                "Building APIs, checkout, and payment features with Go and MySQL, along with Python, PostgreSQL, and Supabase.",
+                "Building APIs, checkout, and payment features with Go, PostgreSQL, and MySQL, along with Python and Supabase.",
             },
             {
               icon: <Smartphone className="w-12 h-12 text-teal-500" />,

@@ -9,7 +9,7 @@ describe('Home page', () => {
         <Home />
       </Router>
     );
-    const titleElement = screen.getByText(/Full-Stack Developer/i);
+    const titleElement = screen.getByText(/Full-Stack Software Engineer/i);
     expect(titleElement).toBeInTheDocument();
   });
 

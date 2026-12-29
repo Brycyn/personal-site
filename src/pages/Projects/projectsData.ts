@@ -28,7 +28,7 @@ export const projects: Project[] = [
       "Lets customers pay for event registrations and season passes over time. I built much of the backend and checkout, the season pass behavior when a payment fails, and a self-service flow for recovering missed payments.",
     category: "web",
     status: "production",
-    technologies: ["React", "TypeScript", "Go", "MySQL"],
+    technologies: ["React", "GraphQL", "Go", "PostgreSQL"],
   },
   {
     id: 5,

@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, FileText } from "lucide-react";
 import Headshot from "../../assets/Headshot.jpg";
-import Resume from "../../assets/Brycyn Gossett 2025.pdf";
+import Resume from "../../assets/Brycyn-Gossett-Resume.pdf";
 import ContactCTA from "../../components/ContactCTA";
 import GradPhoto from "../../assets/GradPhoto.jpg";
 import MidnightMadness from "../../assets/MidnightMadness.jpg";
@@ -113,6 +113,10 @@ const About: React.FC = () => {
         "MySQL",
         "PostgreSQL",
         "Supabase",
+        "Temporal",
+        "Terraform",
+        "Docker",
+        "Datadog",
         "Git & GitHub",
         "Bitbucket",
         "Bitbucket Pipelines",
@@ -125,6 +129,7 @@ const About: React.FC = () => {
       items: [
         "Claude",
         "Conductor",
+        "GitHub Copilot",
         "ChatGPT",
         "Custom Agent Skills",
         "Parallel Workflows",
@@ -158,10 +163,10 @@ const About: React.FC = () => {
   const experiences = [
     {
       company: "Webconnex",
-      role: "Full-Stack Developer",
+      role: "Full-Stack Software Engineer",
       period: "2025 - Present",
       description:
-        "Joined as an engineering intern and now work across the stack in React, TypeScript, Go, and MySQL. Built much of the backend and checkout for payment plans, most of the season pass behavior when a payment fails, and a self-service flow for recovering missed payments. As part of a team of four, rebuilt the Account Manager from Angular to React and GraphQL, owning the tickets, registrations, memberships, and donations sections.",
+        "Joined as an engineering intern and now work across the stack in React, TypeScript, GraphQL, Go, and PostgreSQL. Built much of the backend and checkout for payment plans, most of the season pass behavior when a payment fails, and a self-service flow for recovering missed payments. As part of a team of four, rebuilt the Account Manager from Angular to React and GraphQL, owning the tickets, registrations, memberships, and donations sections.",
     },
     {
       company: "Westmont College",
@@ -304,11 +309,11 @@ const About: React.FC = () => {
                   Current Focus
                 </h4>
                 <p>
-                  I'm a full-stack developer at Webconnex, where I started as an
+                  I'm a full-stack software engineer at Webconnex, where I started as an
                   engineering intern. I was one of four developers who rebuilt
                   the Account Manager, moving it from Angular to React and
                   GraphQL. Since then I've worked across the stack in React, Go,
-                  and MySQL on payment plans and season passes, including
+                  and PostgreSQL on payment plans and season passes, including
                   checkout, failed payments, and a self-service way for
                   customers to recover a missed payment.
                 </p>
