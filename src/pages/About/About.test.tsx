@@ -12,13 +12,13 @@ jest.mock('../../context/ThemeContext', () => ({
 }));
 
 describe('About page', () => {
-  test('renders about me section title', () => {
+  test('renders journey section title', () => {
     render(
       <Router>
         <About />
       </Router>
     );
-    const titleElement = screen.getByRole('heading', { name: /About Me/i });
+    const titleElement = screen.getByRole('heading', { name: /My Journey/i });
     expect(titleElement).toBeInTheDocument();
   });
 

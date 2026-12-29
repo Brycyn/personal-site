@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
+import { Code, ExternalLink, Github } from "lucide-react";
 import { Project } from "./projectsData";
 
 interface ProjectCardProps {
@@ -9,6 +9,7 @@ interface ProjectCardProps {
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
+  const image = project.hoverImage || project.image;
   const cardVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: (i: number) => ({
@@ -30,55 +31,20 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       className="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-100 dark:border-gray-700 flex flex-col h-full"
     >
       <div className="relative min-h-48 h-auto overflow-hidden">
-        <div className="group relative overflow-hidden">
+        {image ? (
           <img
-            src={project.hoverImage || project.image}
+            src={image}
             alt={project.title}
-            className="w-full h-full object-contain bg-white"
+            className="w-full h-56 object-contain bg-white"
           />
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 ">
-            <div className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6">
-              <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-              <p className="text-sm leading-relaxed mb-4">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.technologies.map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2 py-1 bg-white bg-opacity-20 text-white rounded text-xs"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex justify-between pt-2 border-t border-white border-opacity-20">
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-blue-300 hover:text-blue-200 font-medium transition-colors"
-                  >
-                    <ExternalLink size={16} /> Live Demo
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-white hover:text-gray-200 font-medium transition-colors"
-                  >
-                    <Github size={16} /> Code
-                  </a>
-                )}
-              </div>
-            </div>
+        ) : (
+          <div
+            aria-hidden="true"
+            className="w-full h-56 flex items-center justify-center bg-gradient-to-br from-blue-600 to-teal-500"
+          >
+            <Code size={64} className="text-white/80" />
           </div>
-        </div>
+        )}
         <div className="absolute top-0 right-0 m-4 space-between">
           <span
             className={`px-3 py-1 text-xs font-medium rounded-full ${
@@ -100,10 +66,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           <span
             className={`ml-3 px-3 py-1 text-xs font-medium rounded-full ${
               project.status === "completed"
-                ? "bg-purple-100 text-purple-800 light:bg-purple-900 light:text-purple-200"
+                ? "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200"
                 : project.status === "production"
-                ? "bg-green-100 text-green-800 light:bg-green-900 light:text-green-200"
-                : "bg-yellow-100 text-yellow-800 light:bg-yellow-900 light:text-yellow-200"
+                ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
+                : "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200"
             }`}
           >
             {project.status === "completed"
@@ -113,6 +79,46 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
               : "In Development"}
           </span>
         </div>
+      </div>
+      <div className="flex flex-col flex-grow p-6">
+        <h3 className="text-xl font-bold mb-2">{project.title}</h3>
+        <p className="text-gray-600 dark:text-gray-400 mb-4">
+          {project.description}
+        </p>
+        <div className="flex flex-wrap gap-2 mt-auto">
+          {project.technologies.map((tech) => (
+            <span
+              key={tech}
+              className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded text-xs"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+        {(project.liveUrl || project.githubUrl) && (
+          <div className="flex gap-4 pt-4 mt-4 border-t border-gray-100 dark:border-gray-700 text-blue-600 dark:text-blue-400 font-medium">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 hover:underline"
+              >
+                <ExternalLink size={16} /> Live Demo
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 hover:underline"
+              >
+                <Github size={16} /> Code
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </motion.div>
   );

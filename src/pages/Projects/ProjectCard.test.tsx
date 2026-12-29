@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import ProjectCard from './ProjectCard';
-import { Project, ProjectCategory } from './projectsData';
+import { Project } from './projectsData';
 
 const mockProject: Project = {
   id: 1,
@@ -8,6 +8,7 @@ const mockProject: Project = {
   description: 'This is a sample project description.',
   image: 'sample.jpg',
   category: 'web', // Changed from ProjectCategory.WEB to string literal
+  status: 'production',
   technologies: ['React', 'TypeScript'],
   liveUrl: 'https://example.com',
   githubUrl: 'https://github.com/example/sample-project',

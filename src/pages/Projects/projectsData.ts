@@ -11,7 +11,7 @@ export interface Project {
   id: number;
   title: string;
   description: string;
-  image: string;
+  image?: string; // A title tile is shown when there is no image
   hoverImage?: string; // Optional hover image
   category: ProjectCategory;
   status: ProjectStatus;
@@ -22,10 +22,28 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 4,
+    title: "Payment Plans & Season Passes",
+    description:
+      "Lets customers pay for event registrations and season passes over time. I built much of the backend and checkout, the season pass behavior when a payment fails, and a self-service flow for recovering missed payments.",
+    category: "web",
+    status: "production",
+    technologies: ["React", "TypeScript", "Go", "MySQL"],
+  },
+  {
+    id: 5,
+    title: "Webconnex Account Manager",
+    description:
+      "A rebuild of the portal where customers manage their orders, moving it from Angular to React. On a team of four, I owned the tickets, registrations, memberships, and donations sections.",
+    category: "web",
+    status: "production",
+    technologies: ["React", "TypeScript", "GraphQL", "Apollo", "Go"],
+  },
+  {
     id: 1,
     title: "Westmont App",
     description:
-      "The Westmont College mobile app provides students and visitors with quick access to campus maps, events, dining menus, directories, shuttle tracking, and livestreams of chapel and athletic events.It integrates key campus services into one user-friendly platform.",
+      "The Westmont College mobile app provides students and visitors with quick access to campus maps, events, dining menus, directories, shuttle tracking, and livestreams of chapel and athletic events. It integrates key campus services into one user-friendly platform.",
     image: WestmontIcon,
     hoverImage: WESTStockPhoto, // Example hover image
     category: "mobile",
@@ -34,7 +52,7 @@ export const projects: Project[] = [
       "React Native",
       "Expo",
       "Node.js",
-      "Saleforce",
+      "Salesforce",
       "Fetch",
       "iOS",
       "Android",

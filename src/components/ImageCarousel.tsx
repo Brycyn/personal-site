@@ -35,7 +35,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images }) => {
   const getVisibleImages = () => {
     const visible = [];
     for (let i = -VISIBLE_RANGE; i <= VISIBLE_RANGE; i++) {
-      let idx = (currentIndex + i + images.length) % images.length;
+      const idx = (currentIndex + i + images.length) % images.length;
       visible.push({ ...images[idx], offset: i, idx });
     }
     return visible;
@@ -44,7 +44,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images }) => {
   const visibleImages = getVisibleImages();
 
   return (
-    <div className="w-full flex flex-col items-center justify-center">
+    <div className="w-full flex flex-col items-center justify-center overflow-x-clip">
       <div className="relative flex items-center justify-center w-full max-w-4xl mx-auto min-h-[300px] lg:min-h-[533px]">
         {/* Left Arrow */}
         {images.length > 1 && (

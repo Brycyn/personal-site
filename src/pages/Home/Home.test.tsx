@@ -9,7 +9,7 @@ describe('Home page', () => {
         <Home />
       </Router>
     );
-    const titleElement = screen.getByText(/Software Engineer & Developer/i);
+    const titleElement = screen.getByText(/Full-Stack Developer/i);
     expect(titleElement).toBeInTheDocument();
   });
 
@@ -29,7 +29,7 @@ describe('Home page', () => {
         <Home />
       </Router>
     );
-    const ctaTitle = screen.getByText(/Interested in working together?/i);
+    const ctaTitle = screen.getByText(/Let's Connect/i);
     expect(ctaTitle).toBeInTheDocument();
   });
 });

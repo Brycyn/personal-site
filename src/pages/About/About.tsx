@@ -93,6 +93,9 @@ const About: React.FC = () => {
         "JavaScript",
         "HTML5",
         "CSS3",
+        "TypeScript",
+        "GraphQL",
+        "Apollo Client",
         "Tailwind CSS",
         "Next.js",
         "Framer Motion",
@@ -102,8 +105,12 @@ const About: React.FC = () => {
     {
       category: "Backend & Tools",
       items: [
+        "Go",
+        "Python",
+        "Django",
         "Node.js",
         "Express.js",
+        "MySQL",
         "PostgreSQL",
         "Supabase",
         "Git & GitHub",
@@ -111,6 +118,17 @@ const About: React.FC = () => {
         "Bitbucket Pipelines",
         "Jest",
         "Maestro",
+      ],
+    },
+    {
+      category: "AI-Assisted Development",
+      items: [
+        "Claude",
+        "Conductor",
+        "ChatGPT",
+        "Custom Agent Skills",
+        "Parallel Workflows",
+        "Reviewing AI-Generated Code",
       ],
     },
     {
@@ -139,18 +157,18 @@ const About: React.FC = () => {
 
   const experiences = [
     {
-      company: "Westmont College",
-      role: "Software Engineer",
-      period: "2023 - present",
-      description:
-        " Led a team of student developers at CATLab to enhance Westmont College’s mobile app by applying user-focused design principles. Developed and deployed a cross-platform mobile app for iOS and Android using React Native and Expo, supporting real-time data access for over 2,000 users. Contributed to enterprise-grade feature development and code reviews to ensure best practices and optimal performance. Additionally, created custom Lightning Web Components within an agile environment to support ongoing improvements.",
-    },
-    {
-      company: "WebConnex",
-      role: "Engineering Intern",
+      company: "Webconnex",
+      role: "Full-Stack Developer",
       period: "2025 - Present",
       description:
-        "Redesigned and optimized the Account Manager UI on the Webconnex platform using React, significantly improving mobile responsiveness and usability. Implemented custom GraphQL logic for seamless cross-device account information retrieval and editing, enhancing accessibility and user satisfaction. Developed automated tests with React, Vite, and Apollo Client mocks to validate login functionality, boosting test coverage and ensuring reliable authentication.",
+        "Joined as an engineering intern and now work across the stack in React, TypeScript, Go, and MySQL. Built much of the backend and checkout for payment plans, most of the season pass behavior when a payment fails, and a self-service flow for recovering missed payments. As part of a team of four, rebuilt the Account Manager from Angular to React and GraphQL, owning the tickets, registrations, memberships, and donations sections.",
+    },
+    {
+      company: "Westmont College",
+      role: "Software Engineer",
+      period: "2023 - Present",
+      description:
+        "Led a team of student developers at CATLab to enhance Westmont College’s mobile app by applying user-focused design principles. Developed and deployed a cross-platform mobile app for iOS and Android using React Native and Expo, supporting real-time data access for over 2,000 users. Contributed to enterprise-grade feature development and code reviews to ensure best practices and optimal performance. Additionally, created custom Lightning Web Components within an agile environment to support ongoing improvements.",
     },
     {
       company: "Tondro Consulting",
@@ -286,12 +304,13 @@ const About: React.FC = () => {
                   Current Focus
                 </h4>
                 <p>
-                  Currently at Webconnex, I collaborate with a team to enhance
-                  the Account Manager UI, migrating from Angular to React while
-                  significantly improving mobile responsiveness. I also
-                  implement GraphQL solutions for cross-device account
-                  management and develop automated tests to ensure secure,
-                  reliable functionality.
+                  I'm a full-stack developer at Webconnex, where I started as an
+                  engineering intern. I was one of four developers who rebuilt
+                  the Account Manager, moving it from Angular to React and
+                  GraphQL. Since then I've worked across the stack in React, Go,
+                  and MySQL on payment plans and season passes, including
+                  checkout, failed payments, and a self-service way for
+                  customers to recover a missed payment.
                 </p>
               </div>
 
@@ -407,7 +426,7 @@ const About: React.FC = () => {
             2022 - 2024
           </div>
           <h3 className="text-xl font-semibold">
-            Bachelor Degree in Computer Science
+            Bachelor's Degree in Computer Science
           </h3>
           <div className="text-gray-700 dark:text-gray-300 mb-4">
             Westmont College
@@ -430,13 +449,13 @@ const About: React.FC = () => {
             2019 - 2022
           </div>
           <h3 className="text-xl font-semibold">
-            Assosiates Degree in Business & Economics
+            Associate's Degree in Business & Economics
           </h3>
           <div className="text-gray-700 dark:text-gray-300 mb-4">
             Santa Barbara City College{" "}
           </div>
           <p className="text-gray-600 dark:text-gray-400">
-            Graduated on the Presidential Honor Roll and an Associates Degree in
+            Graduated on the Presidential Honor Roll and an Associate's Degree in
             Business and Economics while competing as a member of the Men’s
             Basketball Team. Earned First-Team All-Conference recognition for
             athletic performance.{" "}

@@ -135,7 +135,7 @@ const Navbar: React.FC = () => {
           </div>
           <div className="flex justify-evenly px-4 py-3 border-t border-gray-200 dark:border-gray-800">
             <a
-              href="https://github.com"
+              href="https://github.com/Brycyn"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"

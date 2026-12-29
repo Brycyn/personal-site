@@ -48,7 +48,7 @@ describe('Navbar component', () => {
   });
 
   test('does not render link for the current page', () => {
-    mockUseLocation.mockReturnValue({ pathname: '/about' });
+    mockUseLocation.mockReturnValue({ pathname: '/personal-site/about' });
     render(
       <Router>
         <Navbar />

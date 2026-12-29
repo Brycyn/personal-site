@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Cloud, Code, Smartphone } from "lucide-react";
+import { ArrowRight, Cloud, Code, Server, Smartphone } from "lucide-react";
 import { Link } from "react-router-dom";
 import ContactCTA from "../../components/ContactCTA";
 
@@ -23,7 +23,7 @@ const Home: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
           >
-            Software Engineer
+            Full-Stack Developer
           </motion.h1>
           <motion.p
             className="text-xl text-gray-700 dark:text-gray-300 mb-8 leading-relaxed"
@@ -31,8 +31,9 @@ const Home: React.FC = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.5 }}
           >
-            Building elegant solutions to complex problems with clean code and a
-            focus on user experience.
+            I'm Brycyn Gossett. I build web and mobile products end to end, from
+            React and React Native interfaces to the Go services and payment
+            flows behind them.
           </motion.p>
           <motion.div
             className="flex flex-wrap justify-center gap-4"
@@ -53,7 +54,7 @@ const Home: React.FC = () => {
       {/* Skills Section */}
       <section className="py-12">
         <h2 className="text-3xl font-bold text-center mb-12">Core Expertise</h2>
-        <div className="flex justify-center gap-8">
+        <div className="flex flex-wrap justify-center gap-8 max-w-3xl mx-auto">
           {[
             {
               icon: <Code className="w-12 h-12 text-blue-500" />,
@@ -62,13 +63,19 @@ const Home: React.FC = () => {
                 "Creating responsive, accessible, and performant user interfaces with React, TypeScript, and modern CSS frameworks.",
             },
             {
+              icon: <Server className="w-12 h-12 text-indigo-500" />,
+              title: "Backend Development",
+              description:
+                "Building APIs, checkout, and payment features with Go and MySQL, along with Python, PostgreSQL, and Supabase.",
+            },
+            {
               icon: <Smartphone className="w-12 h-12 text-teal-500" />,
               title: "Mobile Development",
               description:
                 "Building robust mobile apps using React Native, Expo, and Node.js with a focus on scalability and user experience while emphasizing access for both iOS and Android.",
             },
             {
-              icon: <Cloud className="w-12 h-12 text-white-500" />,
+              icon: <Cloud className="w-12 h-12 text-sky-500" />,
               title: "Salesforce",
               description:
                 "Customizing Salesforce with Apex, Lightning Web Components, and declarative tools to build scalable data-driven applications. Experience includes mobile integration, advanced data modeling, and process automation tailored to organizational needs.",
@@ -95,9 +102,7 @@ const Home: React.FC = () => {
 
       {/* CTA Section */}
       <ContactCTA
-        description="I'm always looking for new challenges and opportunities to collaborate on innovative projects.
-
-"
+        description="I'm always looking for new challenges and opportunities to collaborate on innovative projects."
       />
     </motion.div>
   );
