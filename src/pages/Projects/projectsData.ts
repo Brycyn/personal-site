@@ -1,93 +1,93 @@
-import WestmontIcon from "../../assets/westmont-icon.png";
-import WESTStockPhoto from "../../assets/WESTStockPhoto.png";
-import SBCFoodBank from "../../assets/SBCFoodBank.png";
-import FoodFinderPhoto from "../../assets/FoodFinder-photo.png";
-import CSProduct from "../../assets/CSProduct.png";
+import WestmontPhone from "../../assets/westmont-phone.png";
+import FoodFinderPhone from "../../assets/foodfinder-phone.png";
+import SyllabiLaptop from "../../assets/syllabi-laptop.png";
 
 export type ProjectCategory = "web" | "mobile";
-export type ProjectStatus = "production" | "completed" | "development";
+export type ProjectStatus = "production" | "development";
 
 export interface Project {
-  id: number;
+  id: string;
   title: string;
+  /** One or two sentences for the home page. */
+  summary: string;
+  /** The longer version on the Work page. */
   description: string;
-  image?: string; // A title tile is shown when there is no image
-  hoverImage?: string; // Optional hover image
   category: ProjectCategory;
   status: ProjectStatus;
   technologies: string[];
+  image?: { src: string; alt: string; device: "phone" | "laptop" };
   githubUrl?: string;
   liveUrl?: string;
 }
 
 export const projects: Project[] = [
   {
-    id: 4,
-    title: "Payment Plans & Season Passes",
+    id: "payment-plans",
+    title: "Payment plans and season passes",
+    summary:
+      "Customers can pay for events over time, and fix a missed payment themselves. I built much of the backend and checkout.",
     description:
-      "Lets customers pay for event registrations and season passes over time. I built much of the backend and checkout, the season pass behavior when a payment fails, and a self-service flow for recovering missed payments.",
+      "Lets Webconnex customers pay for event registrations and season passes over time. I built much of the backend and checkout, the season pass behavior when a payment fails, and a self-service flow for recovering missed payments.",
     category: "web",
     status: "production",
     technologies: ["React", "GraphQL", "Go", "PostgreSQL"],
   },
   {
-    id: 5,
-    title: "Webconnex Account Manager",
+    id: "account-manager",
+    title: "Webconnex account manager",
+    summary:
+      "Four of us rebuilt the customer portal in React. I owned tickets, registrations, memberships and donations.",
     description:
-      "A rebuild of the portal where customers manage their orders, moving it from Angular to React. On a team of four, I owned the tickets, registrations, memberships, and donations sections.",
+      "A rebuild of the portal where customers manage their orders, moving it from Angular to React. On a team of four, I owned the tickets, registrations, memberships and donations sections.",
     category: "web",
     status: "production",
-    technologies: ["React", "TypeScript", "GraphQL", "Apollo", "Go"],
+    technologies: ["React", "TypeScript", "GraphQL", "Apollo"],
   },
   {
-    id: 1,
-    title: "Westmont App",
+    id: "westmont-app",
+    title: "Westmont College app",
+    summary:
+      "Campus news, dining and directory for iOS and Android. I led the student team that built it.",
     description:
-      "The Westmont College mobile app provides students and visitors with quick access to campus maps, events, dining menus, directories, shuttle tracking, and livestreams of chapel and athletic events. It integrates key campus services into one user-friendly platform.",
-    image: WestmontIcon,
-    hoverImage: WESTStockPhoto, // Example hover image
+      "Gives students and visitors quick access to campus maps, events, dining menus, directories, shuttle tracking, and livestreams of chapel and athletic events. I led the student team that built it.",
     category: "mobile",
     status: "production",
-    technologies: [
-      "React Native",
-      "Expo",
-      "Node.js",
-      "Salesforce",
-      "Fetch",
-      "iOS",
-      "Android",
-      "Web",
-    ],
+    technologies: ["React Native", "Expo", "Salesforce"],
+    image: {
+      src: WestmontPhone,
+      alt: "Westmont app home screen with featured campus news",
+      device: "phone",
+    },
   },
   {
-    id: 2,
+    id: "food-finder",
     title: "Santa Barbara Food Finder",
+    summary:
+      "Find a nearby food bank, and the bus that gets you there. Still in development.",
     description:
-      "An easy way to find local Food Banks and Bus Routes to them in the 805",
-    image: SBCFoodBank,
-    hoverImage: FoodFinderPhoto, // Example hover image
+      "An easy way to find local food banks in the 805, and the bus routes that get you to them.",
     category: "mobile",
     status: "development",
-    technologies: [
-      "React Native",
-      "Expo",
-      "Node.js",
-      "iOS",
-      "Android",
-      "Web",
-      "Supabase",
-    ],
-    // githubUrl: "https://github.com/Brycyn/FoodFinder",
+    technologies: ["React Native", "Expo", "Supabase"],
+    image: {
+      src: FoodFinderPhone,
+      alt: "Food Finder home screen with a ZIP code search",
+      device: "phone",
+    },
   },
   {
-    id: 3,
-    title: "Westmont Course Syllabi Search",
-    hoverImage: CSProduct, // Example hover image
+    id: "syllabi-search",
+    title: "Westmont course syllabi search",
+    summary: "Search the syllabus for any Westmont College course.",
     description:
-      "A Lightning Web Component that allows users to search for course syllabi for Westmont College courses",
-    image: WestmontIcon,
-    status: "production",
+      "A Lightning Web Component that lets people search for the syllabus of any Westmont College course.",
     category: "web",
-    technologies: ["Salesforce", "Apex", "Lightning Web Components", "API"],
+    status: "production",
+    technologies: ["Salesforce", "Apex", "Lightning Web Components"],
+    image: {
+      src: SyllabiLaptop,
+      alt: "Class syllabi search page on a laptop",
+      device: "laptop",
+    },
   },
 ];

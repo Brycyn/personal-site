@@ -1,88 +1,105 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import ProjectCard from "./ProjectCard";
-import { projects, ProjectCategory, ProjectStatus } from "./projectsData";
-import { Filter } from "lucide-react";
+import Page from "../../components/Page";
 import ContactCTA from "../../components/ContactCTA";
+import { projects, ProjectCategory } from "./projectsData";
+
+const filters: { value: ProjectCategory | "all"; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "web", label: "Web" },
+  { value: "mobile", label: "Mobile" },
+];
 
 const Projects: React.FC = () => {
-  const [activeFilter, setActiveFilter] = useState<
-    ProjectCategory | "all" | ProjectStatus
-  >("all");
-
-  const filteredProjects =
-    activeFilter === "all"
-      ? projects
-      : projects.filter(
-          (project) =>
-            project.category === activeFilter || project.status === activeFilter
-        );
-
-  const filterCategories: {
-    value: ProjectCategory | "all" | ProjectStatus;
-    label: string;
-  }[] = [
-    { value: "all", label: "All Projects" },
-    { value: "web", label: "Web Development" },
-    { value: "mobile", label: "Mobile Apps" },
-    { value: "production", label: "In Production" },
-    { value: "completed", label: "Development Complete" },
-    { value: "development", label: "In Development" },
-  ];
+  const [filter, setFilter] = useState<ProjectCategory | "all">("all");
+  const shown = projects.filter(
+    (p) => filter === "all" || p.category === filter
+  );
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.5 }}
-      className="space-y-12"
-    >
-      {/* Projects Hero */}
-      <section className="py-12 text-center">
-        <h1 className="text-4xl font-bold mb-4">My Projects</h1>
-        <p className="text-xl text-gray-700 dark:text-gray-300 max-w-3xl mx-auto">
-          A showcase of apps and tools I’ve built—highlighting my work in mobile
-          development, Salesforce, and full-stack projects.
-        </p>
-      </section>
-
-      {/* Filter Controls */}
-      <section className="flex flex-wrap justify-center gap-3">
-        <div className="flex items-center gap-2 mb-2 md:mb-0">
-          <Filter size={20} className="text-gray-500 dark:text-gray-400" />
-          <span className="text-gray-700 dark:text-gray-300">Filter:</span>
-        </div>
-        {filterCategories.map((category) => (
-          <button
-            key={category.value}
-            onClick={() => setActiveFilter(category.value)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-              activeFilter === category.value
-                ? "bg-blue-600 dark:bg-blue-700 text-white"
-                : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
-            }`}
+    <Page>
+      <section className="pb-24 pt-32 lg:pt-40">
+        <div className="wrap">
+          <h1 className="title mb-5">My work</h1>
+          <p className="max-w-2xl text-xl leading-relaxed text-plum-text">
+            Apps and tools I've built with some great teams, from payments at
+            Webconnex to mobile and Salesforce projects at Westmont.
+          </p>
+          <div
+            role="group"
+            aria-label="Filter projects"
+            className="mb-8 mt-10 flex flex-wrap gap-3"
           >
-            {category.label}
-          </button>
-        ))}
+            {filters.map(({ value, label }) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={filter === value}
+                onClick={() => setFilter(value)}
+                className="rounded border border-plum-rule px-5 py-2.5 text-lg font-medium transition-colors hover:border-gold aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-gold-ink"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="border-t border-plum-rule">
+            {shown.map((p) => (
+              <article
+                key={p.id}
+                className="grid gap-x-12 gap-y-6 border-b border-plum-line py-12 lg:grid-cols-[1fr_1.3fr_18rem]"
+              >
+                <div>
+                  <h2 className="font-display text-4xl font-semibold leading-tight">
+                    {p.title}
+                  </h2>
+                  <p className="mt-2 text-plum-text">
+                    {p.category === "web" ? "Web" : "iOS and Android"},{" "}
+                    {p.status === "production"
+                      ? "in production"
+                      : "in development"}
+                  </p>
+                </div>
+                <div className={p.image ? "" : "lg:col-span-2 lg:max-w-2xl"}>
+                  <p className="text-lg leading-relaxed text-plum-text">
+                    {p.description}
+                  </p>
+                  <p className="mt-4 font-medium text-gold-soft">
+                    {p.technologies.join(", ")}
+                  </p>
+                  {(p.liveUrl || p.githubUrl) && (
+                    <p className="mt-3 flex gap-6 font-semibold text-gold">
+                      {p.liveUrl && (
+                        <a href={p.liveUrl} className="py-2 underline">
+                          Visit {p.title}
+                        </a>
+                      )}
+                      {p.githubUrl && (
+                        <a href={p.githubUrl} className="py-2 underline">
+                          Code for {p.title}
+                        </a>
+                      )}
+                    </p>
+                  )}
+                </div>
+                {p.image && (
+                  <div className="flex h-72 items-start justify-center overflow-hidden rounded-lg bg-white">
+                    <img
+                      src={p.image.src}
+                      alt={p.image.alt}
+                      className={
+                        p.image.device === "phone"
+                          ? "mt-7 w-48"
+                          : "h-full w-full object-contain"
+                      }
+                    />
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
-
-      {/* Projects Grid */}
-      <motion.section
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ staggerChildren: 0.1 }}
-      >
-        {filteredProjects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
-        ))}
-      </motion.section>
-
-      {/* Contact CTA */}
-      <ContactCTA description="Let's collaborate on your next project and bring your ideas to life." />
-    </motion.div>
+      <ContactCTA />
+    </Page>
   );
 };
 

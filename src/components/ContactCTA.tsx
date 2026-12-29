@@ -1,40 +1,25 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { links } from "../content/links";
 
-interface ContactCTAProps {
-  title?: string;
-  description?: string;
-  buttonText?: string;
-  email?: string;
-  className?: string;
-}
-
-const ContactCTA: React.FC<ContactCTAProps> = ({
-  title = "Let's Connect",
-  description = "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
-  buttonText = "Get In Touch",
-  email = "brycyn8@gmail.com",
-  className = "",
-}) => {
-  return (
-    <section
-      className={`py-12 px-8 bg-blue-50 dark:bg-blue-900/20 rounded-2xl text-center ${className}`}
-    >
-      <h2 className="text-3xl font-bold mb-6">{title}</h2>
-      <p className="text-xl text-gray-700 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
-        {description}
-      </p>
-      <motion.a
-        href={`mailto:${email}`}
-        className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 dark:bg-blue-700 text-white font-medium rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 transition-colors"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-      >
-        {buttonText} <ArrowRight size={18} />
-      </motion.a>
-    </section>
-  );
-};
+const ContactCTA: React.FC = () => (
+  <section className="wrap">
+    <div className="flex flex-wrap items-center justify-between gap-8 border-t border-plum-rule py-16 lg:py-20">
+      <h2 className="title">Let's work together</h2>
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a href={links.email} className="button">
+          Email me
+        </a>
+        <a
+          href={links.resume}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="py-2 text-lg font-semibold text-gold underline underline-offset-4 hover:text-gold-soft"
+        >
+          Read my resume
+        </a>
+      </div>
+    </div>
+  </section>
+);
 
 export default ContactCTA;

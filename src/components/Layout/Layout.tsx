@@ -1,35 +1,35 @@
 import React from "react";
 import Navbar from "./Navbar";
-import { motion } from "framer-motion";
+import { links } from "../../content/links";
 
-interface LayoutProps {
-  children: React.ReactNode;
-}
-
-const Layout: React.FC<LayoutProps> = ({ children }) => {
-  return (
-    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
-      <Navbar />
-      <main className="flex-grow">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
-        >
-          {children}
-        </motion.div>
-      </main>
-      <footer className="py-6 border-t border-gray-200 dark:border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-gray-600 dark:text-gray-400 text-sm">
-            © {new Date().getFullYear()} Brycyn Gossett. All rights reserved.
-          </p>
-        </div>
-      </footer>
-    </div>
-  );
-};
+const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div className="flex min-h-screen flex-col">
+    <Navbar />
+    <main className="flex-grow">{children}</main>
+    <footer className="border-t border-plum-line text-plum-text">
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8">
+        <p>
+          © {new Date().getFullYear()} Brycyn Gossett. All rights reserved.
+        </p>
+        <ul className="flex flex-wrap gap-x-7">
+          {[
+            ["GitHub", links.github],
+            ["LinkedIn", links.linkedin],
+            ["Email", links.email],
+          ].map(([name, href]) => (
+            <li key={name}>
+              <a
+                href={href}
+                className="inline-block py-2.5 font-medium text-white underline-offset-4 hover:underline"
+              >
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </footer>
+  </div>
+);
 
 export default Layout;

@@ -1,3 +1,38 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-plum font-sans text-white antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid #ffb84d;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-6 lg:px-14;
+  }
+  .title {
+    @apply font-display text-[2.75rem] font-extrabold leading-none lg:text-6xl;
+  }
+  .button {
+    @apply inline-block rounded bg-gold px-7 py-3.5 text-lg font-semibold text-gold-ink transition-colors hover:bg-gold-soft;
+  }
+}

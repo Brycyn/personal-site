@@ -1,111 +1,127 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Cloud, Code, Server, Smartphone } from "lucide-react";
 import { Link } from "react-router-dom";
+import Page from "../../components/Page";
 import ContactCTA from "../../components/ContactCTA";
+import { projects } from "../Projects/projectsData";
+import Dunk from "../../assets/MidnightMadness.jpg";
+import Headshot from "../../assets/Headshot.jpg";
 
-const Home: React.FC = () => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.5 }}
-      className="space-y"
-    >
-      {/* Hero Section */}
-      <section className="relative py-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-teal-50 dark:from-blue-900/20 dark:to-teal-900/20 rounded-3xl -z-10"></div>
-        <div className="max-w-3xl mx-auto text-center px-5">
-          <motion.h1
-            className="text-4xl md:text-5xl lg:text-6xl mb-10 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-teal-500 dark:from-blue-400 dark:to-teal-300 pb-2"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-          >
-            Full-Stack Software Engineer
-          </motion.h1>
-          <motion.p
-            className="text-xl text-gray-700 dark:text-gray-300 mb-8 leading-relaxed"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
-          >
-            I'm Brycyn Gossett. I build web and mobile products end to end, from
-            React and React Native interfaces to the Go services and payment
-            flows behind them.
-          </motion.p>
-          <motion.div
-            className="flex flex-wrap justify-center gap-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.5 }}
-          >
-            <Link
-              to="/personal-site/projects"
-              className="px-6 py-3 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-medium rounded-lg transition-colors duration-300 flex items-center gap-2"
-            >
-              View Projects <ArrowRight size={18} />
-            </Link>
-          </motion.div>
+const payments = projects.filter((p) =>
+  ["payment-plans", "account-manager"].includes(p.id)
+);
+const apps = projects.filter((p) =>
+  ["westmont-app", "food-finder"].includes(p.id)
+);
+
+const Home: React.FC = () => (
+  <Page>
+    <section className="relative flex min-h-[min(52rem,100svh)] flex-col justify-end overflow-hidden bg-plum">
+      <img
+        src={Dunk}
+        alt="Brycyn in mid-air on a dunk, in front of a packed gym"
+        className="absolute inset-0 h-full w-full object-cover object-[56%_40%]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(26,17,48,.72) 0%, rgba(26,17,48,.08) 26%, rgba(26,17,48,.35) 50%, rgba(26,17,48,.9) 80%, rgb(26,17,48) 100%)",
+        }}
+      />
+      <div className="wrap relative flex flex-col gap-x-12 gap-y-6 pb-14 pt-72 lg:flex-row lg:items-end lg:justify-between">
+        <h1 className="font-display text-[2.2rem] font-extrabold leading-[1.04] sm:text-5xl lg:max-w-2xl lg:text-[4rem]">
+          <span className="block">Hi, I'm Brycyn. </span>
+          I love building things with a good team.
+        </h1>
+        <div className="max-w-md lg:w-96 lg:flex-none">
+          <p className="mb-6 text-lg">
+            I'm a full-stack software engineer at Webconnex, where I help build
+            payments and customer accounts with React, Go and PostgreSQL.
+          </p>
+          <a href="#work" className="button">
+            See my work
+          </a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* Skills Section */}
-      <section className="py-12">
-        <h2 className="text-3xl font-bold text-center mb-12">Core Expertise</h2>
-        <div className="flex flex-wrap justify-center gap-8 max-w-3xl mx-auto">
-          {[
-            {
-              icon: <Code className="w-12 h-12 text-blue-500" />,
-              title: "Frontend Development",
-              description:
-                "Creating responsive, accessible, and performant user interfaces with React, TypeScript, and modern CSS frameworks.",
-            },
-            {
-              icon: <Server className="w-12 h-12 text-indigo-500" />,
-              title: "Backend Development",
-              description:
-                "Building APIs, checkout, and payment features with Go, PostgreSQL, and MySQL, along with Python and Supabase.",
-            },
-            {
-              icon: <Smartphone className="w-12 h-12 text-teal-500" />,
-              title: "Mobile Development",
-              description:
-                "Building robust mobile apps using React Native, Expo, and Node.js with a focus on scalability and user experience while emphasizing access for both iOS and Android.",
-            },
-            {
-              icon: <Cloud className="w-12 h-12 text-sky-500" />,
-              title: "Salesforce",
-              description:
-                "Customizing Salesforce with Apex, Lightning Web Components, and declarative tools to build scalable data-driven applications. Experience includes mobile integration, advanced data modeling, and process automation tailored to organizational needs.",
-            },
-          ].map((skill, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 * index, duration: 0.5 }}
-              className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100 dark:border-gray-700 w-80"
+    <section id="work" className="pb-10 pt-14">
+      <div className="wrap">
+        <h2 className="title mb-9">Payments and customer accounts</h2>
+        <div className="border-t border-plum-rule">
+          {payments.map((p) => (
+            <article
+              key={p.id}
+              className="grid gap-x-10 gap-y-3 border-b border-plum-line py-7 lg:grid-cols-[1.4fr_2fr_1fr]"
             >
-              <div className="flex flex-col items-center text-center">
-                <div className="mb-4">{skill.icon}</div>
-                <h3 className="text-xl font-semibold mb-3">{skill.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400">
-                  {skill.description}
-                </p>
-              </div>
-            </motion.div>
+              <h3 className="font-display text-4xl font-semibold leading-tight">
+                {p.title}
+              </h3>
+              <p className="text-lg text-plum-text">{p.summary}</p>
+              <p className="font-medium text-gold-soft">
+                {p.technologies.join(", ")}
+              </p>
+            </article>
           ))}
         </div>
-      </section>
+        <div className="mt-10 grid gap-8 lg:grid-cols-2">
+          {apps.map((p) => (
+            <article
+              key={p.id}
+              className="flex flex-col justify-between gap-6 overflow-hidden rounded-lg bg-plum-card px-9 pt-9 sm:flex-row"
+            >
+              <div className="min-w-0 flex-1 sm:pb-9">
+                <h3 className="mb-3 font-display text-4xl font-semibold leading-tight">
+                  {p.title}
+                </h3>
+                <p className="text-lg text-plum-text">{p.summary}</p>
+                <p className="mt-3 font-medium text-gold-soft">
+                  {p.technologies.join(", ")}
+                </p>
+              </div>
+              {p.image && (
+                <img
+                  src={p.image.src}
+                  alt={p.image.alt}
+                  className="h-[21.5rem] w-[14.4rem] flex-none self-center rounded-t-[2.1rem] object-cover object-top sm:self-end"
+                />
+              )}
+            </article>
+          ))}
+        </div>
+        <Link
+          to="/personal-site/projects"
+          className="mt-10 inline-block py-2 text-lg font-semibold text-gold underline underline-offset-4 hover:text-gold-soft"
+        >
+          See all my work
+        </Link>
+      </div>
+    </section>
 
-      {/* CTA Section */}
-      <ContactCTA
-        description="I'm always looking for new challenges and opportunities to collaborate on innovative projects."
+    <section className="wrap flex flex-col gap-x-16 gap-y-10 py-20 sm:flex-row sm:items-center lg:py-24">
+      <img
+        src={Headshot}
+        alt="Brycyn Gossett smiling, seated on a stool in a navy shirt"
+        className="h-[31rem] w-full rounded-lg object-cover object-[50%_45%] sm:w-2/5 sm:max-w-md"
       />
-    </motion.div>
-  );
-};
+      <div className="flex-1">
+        <h2 className="title mb-5">A little about me</h2>
+        <p className="max-w-xl text-xl leading-relaxed text-plum-text">
+          I grew up in Santa Barbara and played basketball at SBCC and Westmont,
+          where I earned my computer science degree.
+        </p>
+        <Link
+          to="/personal-site/about"
+          className="mt-4 inline-block py-2 text-lg font-semibold text-gold underline underline-offset-4 hover:text-gold-soft"
+        >
+          Read my story
+        </Link>
+      </div>
+    </section>
+
+    <ContactCTA />
+  </Page>
+);
 
 export default Home;
