@@ -171,7 +171,7 @@ const About: React.FC = () => {
     {
       company: "Westmont College",
       role: "Software Engineer",
-      period: "2023 - Present",
+      period: "2023 - 2025",
       description:
         "Led a team of student developers at CATLab to enhance Westmont College’s mobile app by applying user-focused design principles. Developed and deployed a cross-platform mobile app for iOS and Android using React Native and Expo, supporting real-time data access for over 2,000 users. Contributed to enterprise-grade feature development and code reviews to ensure best practices and optimal performance. Additionally, created custom Lightning Web Components within an agile environment to support ongoing improvements.",
     },
